@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 640" width="1280" height="640" role="img" aria-label="Pinkout: find the one true pink. Beat the whole room.">
+  <defs>
+    <radialGradient id="g1" cx="12%" cy="10%" r="45%"><stop offset="0" stop-color="#FFE6FF"/><stop offset="1" stop-color="#FFBAFF" stop-opacity="0"/></radialGradient>
+    <radialGradient id="g2" cx="95%" cy="85%" r="50%"><stop offset="0" stop-color="#FF96F2"/><stop offset="1" stop-color="#FFBAFF" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="1280" height="640" fill="#FFBAFF"/>
+  <rect width="1280" height="640" fill="url(#g1)"/>
+  <rect width="1280" height="640" fill="url(#g2)"/>
+
+  <!-- wordmark -->
+  <g font-family="'Arial Rounded MT Bold','Arial Black',Arial,sans-serif" font-weight="900">
+    <text x="84" y="250" font-size="178" letter-spacing="-6" fill="#F23DCB">PINK</text>
+    <text x="78" y="244" font-size="178" letter-spacing="-6" fill="#FFFFFF">PINK</text>
+    <text x="72" y="238" font-size="178" letter-spacing="-6" fill="#3B0A45">PINK</text>
+    <text x="84" y="410" font-size="178" letter-spacing="-6" fill="#F23DCB">OUT</text>
+    <text x="78" y="404" font-size="178" letter-spacing="-6" fill="#FFFFFF">OUT</text>
+    <text x="72" y="398" font-size="178" letter-spacing="-6" fill="#3B0A45">OUT</text>
+    <text x="76" y="474" font-size="38" fill="#3B0A45">Find the one true pink. Beat the whole room.</text>
+  </g>
+  <g font-family="Arial,sans-serif" font-weight="700" font-size="24" fill="#3B0A45">
+    <rect x="76" y="512" width="212" height="52" rx="26" fill="#3B0A45"/>
+    <text x="182" y="546" text-anchor="middle" fill="#FFBAFF">Scan. Play. 45s.</text>
+    <rect x="304" y="512" width="236" height="52" rx="26" fill="#FFFFFF" stroke="#3B0A45" stroke-width="4"/>
+    <text x="422" y="546" text-anchor="middle">No app, no account</text>
+    <rect x="556" y="512" width="150" height="52" rx="26" fill="#FFE27A" stroke="#3B0A45" stroke-width="4"/>
+    <text x="631" y="546" text-anchor="middle">#FFBAFF</text>
+  </g>
+
+  <!-- board -->
+  <g transform="translate(812 96) rotate(5 200 200)">
+    <rect x="14" y="14" width="400" height="400" rx="56" fill="#F23DCB"/>
+    <rect width="400" height="400" rx="56" fill="#3B0A45"/>
+    <g fill="#FF9EEA">
+      <rect x="28" y="28" width="76" height="76" rx="18"/><rect x="118" y="28" width="76" height="76" rx="18"/><rect x="208" y="28" width="76" height="76" rx="18"/><rect x="298" y="28" width="76" height="76" rx="18"/>
+      <rect x="28" y="118" width="76" height="76" rx="18"/><rect x="118" y="118" width="76" height="76" rx="18"/><rect x="298" y="118" width="76" height="76" rx="18"/>
+      <rect x="28" y="208" width="76" height="76" rx="18"/><rect x="118" y="208" width="76" height="76" rx="18"/><rect x="208" y="208" width="76" height="76" rx="18"/><rect x="298" y="208" width="76" height="76" rx="18"/>
+      <rect x="28" y="298" width="76" height="76" rx="18"/><rect x="118" y="298" width="76" height="76" rx="18"/><rect x="208" y="298" width="76" height="76" rx="18"/><rect x="298" y="298" width="76" height="76" rx="18"/>
+    </g>
+    <rect x="204" y="114" width="84" height="84" rx="20" fill="#FFBAFF" stroke="#FFFFFF" stroke-width="7"/>
+    <!-- tap ring -->
+    <circle cx="246" cy="156" r="66" fill="none" stroke="#FFFFFF" stroke-width="5" opacity=".75"/>
+    <g font-family="'Arial Rounded MT Bold','Arial Black',Arial,sans-serif" font-weight="900" font-size="40">
+      <text x="300" y="92" fill="#3B0A45" stroke="#3B0A45" stroke-width="8">+180</text>
+      <text x="300" y="92" fill="#FFFFFF">+180</text>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,21 @@
+{
+  "name": "pinkout",
+  "version": "1.0.0",
+  "description": "Pinkout: the 45-second party game for the whole room. Scan a QR, find the one true pink (#FFBAFF), beat everyone.",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node test/sim.mjs"
+  },
+  "engines": {
+    "node": ">=20.12"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "qrcode": "^1.5.4",
+    "three": "^0.187.0",
+    "ws": "^8.18.0"
+  }
+}

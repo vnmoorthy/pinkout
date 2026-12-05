@@ -1,0 +1,13 @@
+{
+  "name": "Pinkout",
+  "short_name": "Pinkout",
+  "description": "The 45-second party game for the whole room. Find the one true pink.",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FFBAFF",
+  "theme_color": "#FFBAFF",
+  "icons": [
+    { "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
