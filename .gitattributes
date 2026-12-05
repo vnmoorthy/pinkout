@@ -1,0 +1,9 @@
+# Keep GitHub's language bar about the game, not about bundled libraries or the deck.
+public/vendor/** linguist-vendored
+deck/** linguist-documentation
+docs/** linguist-documentation
+
+# Binary assets
+*.png binary
+*.webp binary
+*.pptx binary

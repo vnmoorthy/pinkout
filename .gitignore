@@ -5,3 +5,6 @@ node_modules/
 .DS_Store
 *.log
 .tunnel-url
+
+# Deck QA renders
+deck/qa/

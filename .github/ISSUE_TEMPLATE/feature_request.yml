@@ -1,0 +1,33 @@
+name: Idea
+description: A new mode, a new thing to shoot, or anything that would make a room louder
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What is the idea?
+      description: Describe it the way you would explain it to a room that is about to play.
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: What does it make better?
+      description: Who is it for, and what is awkward or missing today?
+    validations:
+      required: true
+  - type: checkboxes
+    id: fit
+    attributes:
+      label: Does it fit?
+      description: Pinkout stays small on purpose. See the principles in CONTRIBUTING.md.
+      options:
+        - label: It works with no install and no account
+        - label: It works for a room of 40 people who have never played
+        - label: It does not need a build step or a third-party CDN
+  - type: checkboxes
+    id: help
+    attributes:
+      label: Would you like to build it?
+      options:
+        - label: Yes, I would like to open a pull request for this

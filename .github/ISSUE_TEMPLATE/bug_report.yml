@@ -1,0 +1,53 @@
+name: Bug report
+description: Something in Pinkout is broken or behaves strangely
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you do, what did you expect, and what happened instead?
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Host a room on ...
+        2. Join from ...
+        3. ...
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Phone and browser
+      placeholder: iPhone 15, Safari 18 / Pixel 8, Chrome 131 / laptop, Firefox
+    validations:
+      required: true
+  - type: dropdown
+    id: controls
+    attributes:
+      label: Controls
+      options:
+        - Motion (turning the phone)
+        - Drag
+        - Not sure
+    validations:
+      required: true
+  - type: input
+    id: players
+    attributes:
+      label: Roughly how many players were in the room?
+      placeholder: "12 people and 2 bots"
+  - type: input
+    id: hosting
+    attributes:
+      label: How is the server running?
+      placeholder: localhost + cloudflared tunnel / Docker / Render / other
+  - type: textarea
+    id: extra
+    attributes:
+      label: Anything else
+      description: Screenshots, a screen recording, or errors from the browser console or the server log.

@@ -1,7 +1,30 @@
 {
   "name": "pinkout",
   "version": "1.0.0",
-  "description": "Pinkout: the 45-second party game for the whole room. Scan a QR, find the one true pink (#FFBAFF), beat everyone.",
+  "description": "First-person paint brawl for the whole room. Scan a QR, turn your phone to aim, splat everyone pink in 45 seconds. Realtime multiplayer, no app, no account.",
+  "keywords": [
+    "party-game",
+    "multiplayer",
+    "realtime",
+    "websocket",
+    "threejs",
+    "webgl",
+    "gyroscope",
+    "first-person",
+    "mobile",
+    "qr-code",
+    "game",
+    "no-build"
+  ],
+  "homepage": "https://github.com/vnmoorthy/pinkout#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/vnmoorthy/pinkout.git"
+  },
+  "bugs": {
+    "url": "https://github.com/vnmoorthy/pinkout/issues"
+  },
+  "author": "vnmoorthy (https://github.com/vnmoorthy)",
   "type": "module",
   "main": "server.js",
   "scripts": {
