@@ -222,8 +222,9 @@ svg.cross{display:block}
 #s6 .orbs svg{position:absolute;animation:bobble 2s ease-in-out infinite}
 #s6 .orbs .o1{left:10px;top:30px;width:78px;height:78px}
 #s6 .orbs .o2{right:8px;top:10px;width:52px;height:52px;animation-delay:-1s}
-#s6 .spl{background:var(--white);color:var(--white)}
-#s6 .spl svg{position:absolute;inset:4px;width:114px;height:114px;color:var(--hot);animation:splatIn 2.6s ease-out 1s infinite both}
+#s6 .spl{background:var(--pink);color:var(--white)}
+#s6 .spl svg{position:absolute;inset:4px;width:114px;height:114px;color:var(--hot);animation:thump 1.4s ease-in-out infinite}
+@keyframes thump{0%,100%{transform:scale(.92)}50%{transform:scale(1.06) rotate(8deg)}}
 #s6 .spl b{position:relative;-webkit-text-stroke:2.5px var(--plum);paint-order:stroke fill;font-size:42px}
 #s6 .rank{background:var(--plum);color:var(--pink);font-variant-numeric:tabular-nums}
 #s6 .rank b{margin-top:-14px}
@@ -295,11 +296,11 @@ svg.cross{display:block}
 
 /* ======================= slide 10 ======================= */
 #s10{display:flex;align-items:center;justify-content:space-between}
-#s10 .big{font-size:84px;margin-bottom:38px;white-space:nowrap}
+#s10 .big{font-size:88px;line-height:1.05;margin-bottom:34px;white-space:nowrap}
 #s10 .gh{display:inline-block;padding:20px 34px;font:800 37px var(--round);margin-bottom:44px}
 #s10 .ty{font:800 58px var(--round);color:var(--hot);text-shadow:4px 4px 0 var(--plum)}
 #s10 .by{font-size:23px;font-weight:800;margin-top:14px}
-#rain{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+#rain{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:-1}
 #rain i{position:absolute;top:-60px;border-radius:50% 50% 50% 50% / 60% 60% 40% 40%;border:3px solid var(--plum);opacity:0}
 #s10.active #rain i{animation:rain linear infinite}
 @keyframes rain{0%{opacity:0;transform:translateY(0)}8%{opacity:.9}100%{opacity:.9;transform:translateY(820px)}}
@@ -353,7 +354,7 @@ svg.cross{display:block}
         <small>San Francisco · Built by NarasingaMoorthy</small></div>
     </div>
     <div class="right a" style="--d:.35s">
-      <svg class="splat bgsplat" style="left:-70px;top:-50px;width:190px;height:190px;--d:.9s"><use href="#splat"/></svg>
+      <svg class="splat bgsplat" style="left:-34px;top:-64px;width:180px;height:180px;--d:.9s"><use href="#splat"/></svg>
       <svg class="splat bgsplat" style="right:-30px;bottom:30px;width:150px;height:150px;color:var(--white);--d:1.1s"><use href="#splat"/></svg>
       <div class="pill gold score">Score <span id="score1">0</span></div>
       <div class="arena" id="ar1"></div>
@@ -521,7 +522,7 @@ svg.cross{display:block}
   <section class="slide" id="s10">
     <div id="rain"></div>
     <div style="position:relative">
-      <div class="big a up" style="--d:.1s">Splat the room pink.</div>
+      <div class="big a up" style="--d:.1s">Splat the<br>room pink.</div>
       <div><div class="card gh a" style="--d:.5s">github.com/vnmoorthy/pinkout</div></div>
       <div class="ty a" style="--d:.9s">Thank you 💖</div>
       <div class="by a up" style="--d:1.2s">Built with Cursor in one evening · NarasingaMoorthy</div>

@@ -46,7 +46,7 @@ const SCRIPT = [
 	{
 		t: "0:52 – 2:02", secs: 70, name: "LIVE DEMO",
 		screen: "Huge text: “Scan the QR on my phone. Let's play.” next to a QR-style placeholder. The real QR is on your phone. This slide stays up for the whole round.",
-		say: "Enough slides. Scan the QR on my phone. Just point your camera at it. No install, no account. When it asks for motion access, tap allow. [Hold the phone out to each judge. Wait until they are in the lobby, about 15 seconds.] Everyone in? Stand up if you can. Starting now. [Tap Start. The round is 45 seconds. Talk over it:] Turn your whole body to aim. Tap anywhere to fire. Pink orbs are a hundred. Gold orbs are three hundred. The orbs are shared, so be first. Splat a person for one fifty. If your screen goes pink, somebody got you. Your rank is at the top. [Round ends.] And there's the podium. That line about the winner came from an AI shoutcaster.",
+		say: "Enough slides. Scan the QR on my phone. Just point your camera at it. No install, no account. When it asks for motion access, tap allow. [Hold the phone out to each judge. Wait until they are in the lobby, about 15 seconds.] Everyone in? Stand up if you can. Starting now. [Tap Start. The round is 45 seconds. Talk over it:] Turn your whole body to aim. Tap anywhere to fire. Pink orbs are a hundred. Gold orbs are three hundred. The orbs are shared, so be first. Splat a person for one fifty. If your screen goes pink, somebody got you. Your rank is at the top. [Round ends.] And there's the podium. Who's number one? Stand up.",
 	},
 	{
 		t: "2:02 – 2:15", secs: 13, name: "What makes it addictive",
