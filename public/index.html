@@ -181,6 +181,11 @@ input.field::placeholder { color: #C79ACD; }
 .stat small { font-size: 10.5px; letter-spacing: 1px; text-transform: uppercase; color: var(--ink-soft); }
 .caster { background: var(--ink); color: var(--pink); border-radius: 20px; padding: 13px 15px; font-size: 16px; line-height: 1.35; font-weight: 700; }
 .caster small { display: block; font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; opacity: .75; margin-bottom: 3px; }
+.fact { background: #fff; border: 3px solid var(--ink); border-radius: 20px; padding: 12px 14px; font-size: 15px; line-height: 1.35; font-weight: 700; box-shadow: 0 5px 0 var(--ink); }
+.fact small { display: block; font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--ink-soft); margin-bottom: 3px; }
+.poster-wrap { text-align: center; }
+.poster-wrap img { width: 100%; max-width: 280px; aspect-ratio: 1; object-fit: cover; border: 3px solid var(--ink); border-radius: 22px; box-shadow: 0 6px 0 var(--ink); background: #fff; display: block; margin: 0 auto; }
+.poster-wrap small { display: block; margin-top: 8px; font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--ink-soft); }
 
 /* ---------- overlays ---------- */
 #toast { position: fixed; left: 50%; top: calc(14px + env(safe-area-inset-top)); transform: translate(-50%, -160%); z-index: 60; max-width: 92vw;
@@ -304,7 +309,9 @@ input.field::placeholder { color: #C79ACD; }
       <h2 style="font-size:36px;line-height:1.05" id="resTitle">Pinkout!</h2>
     </div>
     <div class="podium" id="podium"></div>
+    <div class="poster-wrap" id="posterWrap" hidden><img id="poster" alt="Victory poster"><small>🖼 Runware victory poster</small></div>
     <div class="caster" id="caster"><small id="casterTag">🎙 Shoutcaster</small><span id="casterText"></span></div>
+    <div class="fact" id="fact" hidden><small id="factTag">🌐 Live pink fact · Context.dev</small><span id="factText"></span></div>
     <div class="stats" id="stats"></div>
     <div class="lb" id="resLb"></div>
     <div id="resHost" style="display:flex;flex-direction:column;gap:12px">
@@ -478,6 +485,8 @@ input.field::placeholder { color: #C79ACD; }
       case 'wait': show('wait'); $('waitLeft').textContent = `About ${Math.ceil(m.left / 1000)}s left.`; break;
       case 'over': onOver(m); break;
       case 'caster': $('casterText').textContent = m.text; $('casterTag').textContent = m.ai ? '🎙 AI shoutcaster' : '🎙 Shoutcaster'; break;
+      case 'fact': showFact(m); break;
+      case 'poster': showPoster(m); break;
       case 'err':
         toast(m.msg || 'Something went wrong');
         if (m.code === 'noroom') { S.code = null; S.pid = null; history.replaceState(null, '', location.pathname); $('inviteBanner').hidden = true; show('home'); }
@@ -920,6 +929,20 @@ input.field::placeholder { color: #C79ACD; }
   }
 
   /* ---------------- results ---------------- */
+  function showFact(m) {
+    if (!m || !m.text) { $('fact').hidden = true; return; }
+    $('factText').textContent = m.text;
+    $('factTag').textContent = m.via ? `🌐 Live pink fact · ${m.via}` : '🌐 Live pink fact';
+    $('fact').hidden = false;
+  }
+  function showPoster(m) {
+    if (!m || !m.url) { $('posterWrap').hidden = true; $('poster').removeAttribute('src'); return; }
+    const img = $('poster');
+    img.onload = () => { $('posterWrap').hidden = false; };
+    img.onerror = () => { $('posterWrap').hidden = true; };
+    img.src = m.url;
+    img.alt = `${m.name || 'Winner'} victory poster`;
+  }
   function onOver(m) {
     stopGame();
     S.lastOver = m;
@@ -934,6 +957,7 @@ input.field::placeholder { color: #C79ACD; }
     $('podium').innerHTML = slot(top[1], 'second', '🥈') + slot(top[0], 'first', '🥇') + slot(top[2], 'third', '🥉');
     $('casterText').textContent = m.caster || '';
     $('casterTag').textContent = '🎙 Shoutcaster';
+    showFact(m.fact); showPoster(m.poster);
     if (you) {
       const total = you.hits + you.misses;
       const acc = total ? Math.round((you.hits / total) * 100) : 0;

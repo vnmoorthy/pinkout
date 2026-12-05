@@ -252,6 +252,7 @@ function overMsg(room, p, list) {
   const rank = list.indexOf(p) + 1;
   return {
     t: 'over', round: room.round, n: list.length, caster: room.caster,
+    fact: room.fact || null, poster: room.poster || null,
     top: list.slice(0, 20).map((x) => ({ ...row(x), hits: x.hits, tags: x.tags, bot: x.bot })),
     you: p.playing
       ? { rank, score: p.score, hits: p.hits, misses: p.misses, best: p.best, tags: p.tags, splats: p.splats }
@@ -265,13 +266,28 @@ function endGame(room) {
   room.state = 'results';
   const list = ranked(room);
   room.caster = cannedCaster(list);
+  room.fact = null;
+  room.poster = null;
   for (const p of humans(room)) send(p, overMsg(room, p, list));
   sendRoster(room);
   const round = room.round;
+  const still = () => room.round === round && room.state === 'results';
   aiCaster(list).then((text) => {
-    if (!text || room.round !== round || room.state !== 'results') return;
+    if (!text || !still()) return;
     room.caster = text;
     broadcast(room, { t: 'caster', text, ai: true });
+  }).catch(() => {});
+  // Context.dev: a live web fact about pink lands on the results screen.
+  pinkFact().then((fact) => {
+    if (!fact || !still()) return;
+    room.fact = fact;
+    broadcast(room, { t: 'fact', ...fact });
+  }).catch(() => {});
+  // Runware: a victory poster of the winner (needs RUNWARE_API_KEY).
+  victoryPoster(list[0]).then((poster) => {
+    if (!poster || !still()) return;
+    room.poster = poster;
+    broadcast(room, { t: 'poster', ...poster });
   }).catch(() => {});
 }
 
@@ -322,6 +338,90 @@ async function aiCaster(list) {
     const data = await res.json();
     const text = data?.choices?.[0]?.message?.content?.trim();
     return text ? text.slice(0, 280) : null;
+  } catch {
+    return null;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+/* ------------------------------------------------- Context.dev + Runware */
+
+function sponsors() {
+  return {
+    openai: Boolean(llmConfig()),
+    context: true, // Context.dev search works keyless; a key just raises the limits
+    runware: Boolean(process.env.RUNWARE_API_KEY),
+  };
+}
+
+// Live web fact via Context.dev. Works with no key (rate-limited); uses a key when present.
+async function pinkFact() {
+  const queries = [
+    'fun facts about the color pink',
+    'why is pink named after a flower',
+    'interesting history of the colour pink',
+    'pink color psychology fun fact',
+  ];
+  const query = queries[Math.floor(Math.random() * queries.length)];
+  const headers = { 'content-type': 'application/json' };
+  if (process.env.CONTEXT_DEV_API_KEY) headers.authorization = `Bearer ${process.env.CONTEXT_DEV_API_KEY}`;
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), 6000);
+  try {
+    const res = await fetch('https://api.context.dev/v1/web/search', {
+      method: 'POST', signal: ctrl.signal, headers,
+      body: JSON.stringify({ query, numResults: 4 }),
+    });
+    if (!res.ok) return null;
+    const data = await res.json();
+    const hits = (data.results || []).filter((r) => r.description && r.title);
+    if (!hits.length) return null;
+    const hit = hits[Math.floor(Math.random() * Math.min(3, hits.length))];
+    let text = String(hit.description).replace(/\s+/g, ' ').trim();
+    if (text.length > 160) text = `${text.slice(0, 157).replace(/\s+\S*$/, '')}…`;
+    return { text, title: String(hit.title || 'Pink fact').slice(0, 80), url: hit.url || '', via: 'context.dev' };
+  } catch {
+    return null;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+// Victory poster of the winner via Runware. Needs RUNWARE_API_KEY; otherwise skipped.
+async function victoryPoster(winner) {
+  const key = process.env.RUNWARE_API_KEY;
+  if (!key || !winner) return null;
+  const taskUUID = randomUUID();
+  const prompt = [
+    `Victory poster for a neon pink party game called Pinkout.`,
+    `Bold comic title "${winner.name} WINS" at the top.`,
+    `A cute ${winner.av || 'flamingo'} avatar holding a paint blaster, covered in hot pink paint splatters.`,
+    `Background is soft pink #FFBAFF with a plum #3B0A45 border, playful low-poly 3D look, no logos, no watermark.`,
+  ].join(' ');
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), 20000);
+  try {
+    const res = await fetch('https://api.runware.ai/v1', {
+      method: 'POST', signal: ctrl.signal,
+      headers: { 'content-type': 'application/json', authorization: `Bearer ${key}` },
+      body: JSON.stringify([{
+        taskType: 'imageInference',
+        taskUUID,
+        model: process.env.RUNWARE_MODEL || 'runware:100@1',
+        positivePrompt: prompt,
+        width: 512,
+        height: 512,
+        numberResults: 1,
+        outputType: 'URL',
+        outputFormat: 'JPG',
+      }]),
+    });
+    if (!res.ok) return null;
+    const data = await res.json();
+    const img = (data.data || []).find((d) => d.imageURL);
+    if (!img?.imageURL) return null;
+    return { url: img.imageURL, name: winner.name, via: 'runware' };
   } catch {
     return null;
   } finally {
@@ -425,7 +525,7 @@ const server = http.createServer(async (req, res) => {
       let players = 0;
       for (const r of rooms.values()) players += humans(r).length;
       res.writeHead(200, { 'content-type': 'application/json', 'cache-control': 'no-store' });
-      return res.end(JSON.stringify({ ok: true, rooms: rooms.size, players, ai: Boolean(llmConfig()), uptime: Math.round(process.uptime()) }));
+      return res.end(JSON.stringify({ ok: true, rooms: rooms.size, players, sponsors: sponsors(), uptime: Math.round(process.uptime()) }));
     }
 
     if (url.pathname === '/qr.svg') {
