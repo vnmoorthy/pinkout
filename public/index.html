@@ -614,7 +614,7 @@ input.field::placeholder { color: #C79ACD; }
     const barrel = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.048, 0.36, 10), mat(0xFFFFFF)); barrel.rotation.x = Math.PI / 2; barrel.position.set(0, 0.03, -0.3); gun.add(barrel);
     const tank = new THREE.Mesh(new THREE.SphereGeometry(0.09, 10, 8), mat(0xF23DCB)); tank.position.set(0, 0.13, 0.02); gun.add(tank);
     const grip = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.18, 0.08), mat(0xFF8FF0)); grip.position.set(0, -0.14, 0.1); grip.rotation.x = 0.3; gun.add(grip);
-    gun.scale.setScalar(0.72); gun.position.set(0.13, -0.2, -0.5); gun.rotation.set(0.04, 0.1, 0); cam.add(gun);
+    gun.scale.setScalar(0.62); gun.position.set(0.17, -0.44, -0.9); gun.rotation.set(0.04, 0.1, 0); cam.add(gun);
     addEventListener('resize', sizeView);
   }
 
@@ -757,10 +757,10 @@ input.field::placeholder { color: #C79ACD; }
     for (const t of W.targets.values()) if (!t.dead) test(t.mesh.position, t.rad * 1.55, { t });
     for (const a of W.avatars.values()) test(a.center, 1.25, { a });
     const end = best ? (best.t ? best.t.mesh.position.clone() : best.a.center.clone()) : cam.position.clone().addScaledVector(fwd, 45);
-    const from = new THREE.Vector3(0.13, -0.17, -0.75).applyMatrix4(cam.matrixWorld);
+    const from = new THREE.Vector3(0.17, -0.4, -1.1).applyMatrix4(cam.matrixWorld);
     const m = new THREE.Mesh(W.shotGeo, W.bitMat); m.position.copy(from); W.scene.add(m);
     W.shots.push({ m, from, to: end, t: 0, dur: Math.min(0.16, 0.05 + bestD * 0.004 || 0.16) });
-    W.gun.position.z = -0.38; W.gun.rotation.x = 0.22;
+    W.gun.position.z = -0.76; W.gun.rotation.x = 0.22;
     tone(190, 0.07, 'square', 0.1); tone(620, 0.05, 'triangle', 0.08, 0.02);
     buzz(6);
     const cross = $('cross');
@@ -881,9 +881,9 @@ input.field::placeholder { color: #C79ACD; }
     }
     W.knot.rotation.y = t * 0.4; W.knot.rotation.x = t * 0.23; W.sparks.rotation.y = t * 0.02;
     const ease = Math.min(1, dt * 14);
-    W.gun.position.z += (-0.5 - W.gun.position.z) * ease;
+    W.gun.position.z += (-0.9 - W.gun.position.z) * ease;
     W.gun.rotation.x += (0.04 - W.gun.rotation.x) * ease;
-    W.gun.position.y = -0.2 + Math.sin(t * 2) * 0.004;
+    W.gun.position.y = -0.44 + Math.sin(t * 2) * 0.005;
     for (let i = W.shots.length - 1; i >= 0; i--) {
       const s = W.shots[i]; s.t += dt;
       s.m.position.lerpVectors(s.from, s.to, Math.min(1, s.t / s.dur));
