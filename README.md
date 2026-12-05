@@ -126,44 +126,11 @@ Pinkout was designed around the opposite constraints:
 
 ## How it works
 
-One Node.js process, no framework. One HTML file, no build step. About 1,500 lines in total.
+One Node.js process, no framework. One HTML file, no build step. About 1,600 lines in total.
 
-```mermaid
-flowchart LR
-  subgraph Phones["Phones (any number)"]
-    direction TB
-    UI["Single-file web client<br/>lobby, HUD, results"]
-    R3["three.js renderer<br/>first-person arena"]
-    IN["Input<br/>gyroscope + touch"]
-    IN --> R3
-    UI --- R3
-  end
-
-  subgraph Server["Node.js server (one process, no framework)"]
-    direction TB
-    HTTP["HTTP<br/>static client, /qr.svg, /healthz"]
-    WS["WebSocket hub<br/>/ws"]
-    ROOMS["Rooms<br/>lobby, seats, host migration, reconnect"]
-    GAME["Authoritative game loop<br/>orbs, hits, splats, shields, scores"]
-    BOTS["Bots"]
-    LB["Leaderboard tick<br/>every 400 ms"]
-    WS --> ROOMS --> GAME
-    BOTS --> GAME
-    GAME --> LB --> WS
-  end
-
-  subgraph Extras["After the round (all optional)"]
-    direction TB
-    LLM["Shoutcaster line<br/>any OpenAI-compatible LLM"]
-    FACT["Live pink fact<br/>Context.dev"]
-    POSTER["Victory poster<br/>Runware"]
-  end
-
-  Phones -- "GET / (gzip)" --> HTTP
-  Phones <-- "JSON messages" --> WS
-  GAME -. "round results" .-> Extras
-  Extras -. "caster, fact, poster" .-> WS
-```
+<p align="center">
+  <img src="docs/architecture.png" alt="Architecture: any number of phones talk to one Node.js server over a single WebSocket. The server runs the authoritative game loop. After each round it optionally asks an LLM for a shoutcaster line, Context.dev for a pink fact and Runware for a victory poster." width="100%">
+</p>
 
 ### Design decisions
 
